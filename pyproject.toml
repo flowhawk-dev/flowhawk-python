@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "flowhawk-sdk"
+version = "0.2.1"
+description = "OpenTelemetry Python SDK distribution with business-flow tagging and remote-controlled collection"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Flowhawk", email = "hello@flowhawk.dev" }]
+keywords = ["observability", "opentelemetry", "tracing", "flowhawk"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Monitoring",
+  "Development Status :: 4 - Beta",
+]
+requires-python = ">=3.10"
+dependencies = [
+  "opentelemetry-api>=1.45,<2",
+  "opentelemetry-sdk>=1.45,<2",
+  "opentelemetry-exporter-otlp-proto-http>=1.45,<2",
+  # Instrumentations for common frameworks, clients, databases and queues: small packages that do nothing unless
+  # the app has the library (instrument.py loads the ones that apply).
+  "opentelemetry-instrumentation>=0.66b0",
+  # The logging bridge (LoggingHandler) moved here in opentelemetry-sdk 1.46.
+  "opentelemetry-instrumentation-logging>=0.66b0",
+  "opentelemetry-instrumentation-aio-pika>=0.66b0",
+  "opentelemetry-instrumentation-aiohttp-client>=0.66b0",
+  "opentelemetry-instrumentation-aiohttp-server>=0.66b0",
+  "opentelemetry-instrumentation-asyncpg>=0.66b0",
+  "opentelemetry-instrumentation-boto3sqs>=0.66b0",
+  "opentelemetry-instrumentation-botocore>=0.66b0",
+  "opentelemetry-instrumentation-celery>=0.66b0",
+  "opentelemetry-instrumentation-confluent-kafka>=0.66b0",
+  "opentelemetry-instrumentation-django>=0.66b0",
+  "opentelemetry-instrumentation-fastapi>=0.66b0",
+  "opentelemetry-instrumentation-flask>=0.66b0",
+  "opentelemetry-instrumentation-grpc>=0.66b0",
+  "opentelemetry-instrumentation-httpx>=0.66b0",
+  "opentelemetry-instrumentation-kafka-python>=0.66b0",
+  "opentelemetry-instrumentation-mysql>=0.66b0",
+  "opentelemetry-instrumentation-mysqlclient>=0.66b0",
+  "opentelemetry-instrumentation-pika>=0.66b0",
+  "opentelemetry-instrumentation-psycopg>=0.66b0",
+  "opentelemetry-instrumentation-psycopg2>=0.66b0",
+  "opentelemetry-instrumentation-pymongo>=0.66b0",
+  "opentelemetry-instrumentation-pymysql>=0.66b0",
+  "opentelemetry-instrumentation-redis>=0.66b0",
+  "opentelemetry-instrumentation-requests>=0.66b0",
+  "opentelemetry-instrumentation-sqlalchemy>=0.66b0",
+  "opentelemetry-instrumentation-sqlite3>=0.66b0",
+  "opentelemetry-instrumentation-starlette>=0.66b0",
+  "opentelemetry-instrumentation-threading>=0.66b0",
+  "opentelemetry-instrumentation-urllib3>=0.66b0",
+]
+
+[project.urls]
+Homepage = "https://flowhawk.dev"
+Documentation = "https://flowhawk.dev/docs/sending-data"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "flask>=3"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/flowhawk_sdk"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
